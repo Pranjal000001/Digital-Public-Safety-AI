@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generate Report – SafeShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand"><span class="logo-icon">🛡️</span><span>SafeShield AI</span></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/analyzer">Scam Analyzer</a></li>
+    <li><a href="/arrest-detector">Arrest Detector</a></li>
+    <li><a href="/counterfeit">Counterfeit</a></li>
+    <li><a href="/chatbot">Chatbot</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/report" class="nav-cta active">📄 Report</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<main class="page-wrapper tool-page">
+  <div class="container" style="max-width:900px">
+    <div class="tool-header">
+      <span class="section-tag">Documentation</span>
+      <h1>📄 Generate <span class="gradient-text">Safety Report</span></h1>
+      <p>Create a downloadable PDF report to share with police, your bank, or keep as evidence.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+      <!-- Custom Report -->
+      <div class="glass-card" style="padding:2rem">
+        <h3 style="margin-bottom:0.5rem">✍️ Custom Report</h3>
+        <p style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1.5rem">Describe the fraud incident and generate a formal report.</p>
+        <form id="report-form">
+          <div class="form-group">
+            <label class="form-label">Report Type</label>
+            <select class="form-control" id="report-type">
+              <option value="Scam Message Analysis">Scam Message Analysis</option>
+              <option value="Digital Arrest Scam">Digital Arrest Scam</option>
+              <option value="Counterfeit Product">Counterfeit Product</option>
+              <option value="General Cyber Fraud">General Cyber Fraud</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Incident Description</label>
+            <textarea class="form-control" id="report-input" rows="5"
+              placeholder="Describe what happened in detail..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Risk Level</label>
+            <select class="form-control" id="report-risk">
+              <option value="HIGH">🔴 HIGH</option>
+              <option value="MEDIUM">🟡 MEDIUM</option>
+              <option value="LOW">🟢 LOW</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confidence Score (%)</label>
+            <input type="number" class="form-control" id="report-score" min="0" max="100" value="85" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Key Findings (one per line)</label>
+            <textarea class="form-control" id="report-reasons" rows="3"
+              placeholder="Finding 1&#10;Finding 2&#10;Finding 3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">📄 Download PDF Report</button>
+        </form>
+      </div>
+
+      <!-- Info Panel -->
+      <div>
+        <div class="glass-card" style="padding:1.5rem;margin-bottom:1.5rem">
+          <h4 style="margin-bottom:1rem">📋 What the Report Contains</h4>
+          <ul class="result-list">
+            <li>Incident summary & risk level</li>
+            <li>Analysis date & time</li>
+            <li>Detailed findings & evidence</li>
+            <li>Safety recommendations</li>
+            <li>Official complaint filing guidance</li>
+            <li>Emergency contact information</li>
+          </ul>
+        </div>
+
+        <div class="glass-card" style="padding:1.5rem;margin-bottom:1.5rem">
+          <h4 style="margin-bottom:1rem">📎 Use Your Report For</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem">
+            <li style="font-size:0.88rem;color:var(--text-secondary)">🏛️ Filing FIR at police station</li>
+            <li style="font-size:0.88rem;color:var(--text-secondary)">🌐 Online complaint at cybercrime.gov.in</li>
+            <li style="font-size:0.88rem;color:var(--text-secondary)">🏦 Reporting fraud to your bank</li>
+            <li style="font-size:0.88rem;color:var(--text-secondary)">📱 Reporting to telecom provider</li>
+            <li style="font-size:0.88rem;color:var(--text-secondary)">📁 Personal evidence records</li>
+          </ul>
+        </div>
+
+        <div class="alert-banner alert-info">
+          <strong>💡 Pro Tip:</strong> After running an analysis in our tools, you can directly click "Download Report" in the result panel to get a pre-filled report.
+        </div>
+
+        <div class="alert-banner alert-danger mt-2">
+          🚨 <strong>Emergency?</strong> Call <strong>1930</strong> immediately. Don't wait to file a report if you're actively being scammed.
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:3rem">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 SafeShield AI – EY Hackathon</p>
+      <div class="emergency-badge">🚨 Cyber Crime Helpline: 1930</div>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+<script>
+document.getElementById("report-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector("[type=submit]");
+  btn.textContent = "⏳ Generating...";
+  btn.disabled = true;
+
+  const reasons = document.getElementById("report-reasons").value
+    .split("\n").map(s => s.trim()).filter(Boolean);
+  const result = {
+    risk_level: document.getElementById("report-risk").value,
+    confidence_score: parseInt(document.getElementById("report-score").value),
+    scam_type: document.getElementById("report-type").value,
+    reasons: reasons,
+    safety_tips: [
+      "Call Cyber Crime Helpline 1930 immediately.",
+      "Do not engage further with the scammer.",
+      "Report at cybercrime.gov.in within 24 hours."
+    ],
+    summary: document.getElementById("report-input").value.substring(0, 200)
+  };
+
+  try {
+    const response = await fetch("/api/generate-report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        scan_type: document.getElementById("report-type").value,
+        result,
+        input_text: document.getElementById("report-input").value
+      })
+    });
+    if (!response.ok) throw new Error("Failed");
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "SafeShield_Report.pdf"; a.click();
+    URL.revokeObjectURL(url);
+    showToast("✅ Report downloaded successfully!", "success");
+  } catch (err) {
+    showToast("Could not generate PDF. Make sure reportlab is installed.", "error");
+  }
+  btn.textContent = "📄 Download PDF Report";
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>

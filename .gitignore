@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+database.db
+*.db
+.DS_Store
+*.pdf

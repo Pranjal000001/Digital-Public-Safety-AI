@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Cyber Safety Chatbot – SafeShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    .typing-dots { animation: blink 1s steps(3) infinite; letter-spacing: 0.2em; }
+    @keyframes blink { 0%,100%{opacity:0.2} 50%{opacity:1} }
+    .chat-page-layout { display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; align-items: start; }
+    @media(max-width:768px) { .chat-page-layout { grid-template-columns: 1fr; } .chat-sidebar { display:none; } }
+  </style>
+</head>
+<body data-page="chatbot">
+
+<nav class="navbar">
+  <div class="nav-brand"><span class="logo-icon">🛡️</span><span>SafeShield AI</span></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/analyzer">Scam Analyzer</a></li>
+    <li><a href="/arrest-detector">Arrest Detector</a></li>
+    <li><a href="/counterfeit">Counterfeit</a></li>
+    <li><a href="/chatbot" class="active">Chatbot</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/report" class="nav-cta">📄 Report</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<main class="page-wrapper tool-page">
+  <div class="container">
+    <div class="tool-header">
+      <span class="section-tag">AI Assistant</span>
+      <h1>🤖 Cyber Safety <span class="gradient-text">Chatbot</span></h1>
+      <p>Ask anything about digital fraud, scams, or how to stay safe online. Powered by Gemini AI.</p>
+    </div>
+
+    <div class="chat-page-layout">
+      <!-- Sidebar -->
+      <div class="chat-sidebar">
+        <div class="glass-card" style="padding:1.2rem;margin-bottom:1rem">
+          <h4 style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.08em">Popular Topics</h4>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <button class="chip" style="text-align:left;border-radius:8px" data-msg="What is phishing?">🎣 What is phishing?</button>
+            <button class="chip" style="text-align:left;border-radius:8px" data-msg="What is OTP fraud?">🔐 What is OTP fraud?</button>
+            <button class="chip" style="text-align:left;border-radius:8px" data-msg="What is digital arrest scam?">🚔 Digital arrest scam</button>
+            <button class="chip" style="text-align:left;border-radius:8px" data-msg="How to report cybercrime in India?">📋 How to report scams?</button>
+            <button class="chip" style="text-align:left;border-radius:8px" data-msg="What is UPI fraud?">💳 What is UPI fraud?</button>
+            <button class="chip" style="text-align:left;border-radius:8px" data-msg="What is KYC scam?">🪪 What is KYC scam?</button>
+            <button class="chip" style="text-align:left;border-radius:8px" data-msg="How to stay safe on WhatsApp?">💬 WhatsApp safety tips</button>
+            <button class="chip" style="text-align:left;border-radius:8px" data-msg="What to do if I get scammed?">😟 I got scammed, help!</button>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:1.2rem">
+          <h4 style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.8rem;text-transform:uppercase;letter-spacing:0.08em">Emergency</h4>
+          <div class="alert-banner alert-danger" style="padding:0.8rem;font-size:0.85rem">
+            📞 <strong>1930</strong><br>
+            <span style="font-size:0.78rem">Cyber Crime Helpline</span>
+          </div>
+          <a href="https://cybercrime.gov.in" target="_blank" class="btn btn-outline btn-sm w-full mt-2">
+            🌐 File Complaint
+          </a>
+        </div>
+      </div>
+
+      <!-- Chat Window -->
+      <div class="glass-card" style="display:flex;flex-direction:column;height:72vh">
+        <!-- Chat Header -->
+        <div style="padding:1rem 1.4rem;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap:0.8rem">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-btn);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🛡️</div>
+          <div>
+            <div style="font-weight:700;font-size:0.95rem">SafeShield AI Assistant</div>
+            <div style="font-size:0.78rem;color:var(--success);display:flex;align-items:center;gap:0.3rem">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--success);display:inline-block"></span>
+              Online · Powered by Gemini AI
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chat-messages"></div>
+
+        <!-- Quick Chips -->
+        <div class="quick-chips">
+          <button class="chip" data-msg="What is phishing?">🎣 Phishing</button>
+          <button class="chip" data-msg="How to avoid OTP fraud?">🔐 OTP Fraud</button>
+          <button class="chip" data-msg="What is digital arrest?">🚔 Digital Arrest</button>
+          <button class="chip" data-msg="How to report cybercrime?">📋 Report Scam</button>
+        </div>
+
+        <!-- Input -->
+        <form id="chat-form" class="chat-input-area">
+          <div class="chat-input">
+            <textarea class="form-control" id="chat-input" rows="1"
+              placeholder="Ask about phishing, OTP fraud, digital arrests, UPI scams..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="padding:0.75rem 1.2rem;flex-shrink:0">
+            Send ↑
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:3rem">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 SafeShield AI – EY Hackathon</p>
+      <div class="emergency-badge">🚨 Cyber Crime Helpline: 1930</div>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

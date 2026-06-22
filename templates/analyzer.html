@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam Message Analyzer – SafeShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body data-page="analyzer">
+
+<nav class="navbar">
+  <div class="nav-brand"><span class="logo-icon">🛡️</span><span>SafeShield AI</span></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/analyzer" class="active">Scam Analyzer</a></li>
+    <li><a href="/arrest-detector">Arrest Detector</a></li>
+    <li><a href="/counterfeit">Counterfeit</a></li>
+    <li><a href="/chatbot">Chatbot</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/report" class="nav-cta">📄 Report</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<main class="page-wrapper tool-page">
+  <div class="container">
+    <div class="tool-header">
+      <span class="section-tag">AI Analysis</span>
+      <h1>🔍 Scam Message <span class="gradient-text">Analyzer</span></h1>
+      <p>Paste any SMS, email or WhatsApp message. Our AI will detect if it's a scam and explain why.</p>
+    </div>
+
+    <!-- Sample Messages -->
+    <div class="d-flex gap-1 flex-wrap mb-3" style="justify-content:center">
+      <span style="color:var(--text-muted);font-size:0.85rem;align-self:center">Try a sample:</span>
+      <button class="chip sample-msg" data-msg="Your SBI account has been blocked. Share your OTP immediately to re-activate. Call 9876543210 now. Urgent!">OTP Fraud</button>
+      <button class="chip sample-msg" data-msg="Dear Customer, your KYC has expired. Click http://sbi-kyc-verify.com to update within 24 hours or your account will be suspended.">KYC Scam</button>
+      <button class="chip sample-msg" data-msg="Congratulations! You've won Rs. 5 Lakh in our lucky draw. Send Rs. 500 processing fee to UPI: scammer@paytm to claim your prize.">Lottery Scam</button>
+      <button class="chip sample-msg" data-msg="Hi, I wanted to confirm our meeting tomorrow at 3 PM at the office. Please bring the documents we discussed.">Safe Message</button>
+    </div>
+
+    <div class="tool-grid">
+      <!-- Input Panel -->
+      <div class="glass-card tool-input-panel">
+        <h3 style="margin-bottom:1.4rem;font-size:1.1rem">📝 Paste Your Message</h3>
+        <form id="analyzer-form">
+          <div class="form-group">
+            <label class="form-label" for="scam-message">Message Content</label>
+            <textarea class="form-control" id="scam-message" rows="8"
+              placeholder="Paste the suspicious SMS, email, or WhatsApp message here...
+
+Example: Your account has been blocked. Share OTP to activate..."></textarea>
+          </div>
+          <div class="d-flex gap-1" style="flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary" style="flex:1;min-width:160px">
+              🔍 Analyze Message
+            </button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('scam-message').value=''">
+              🗑️ Clear
+            </button>
+          </div>
+        </form>
+
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--glass-border)">
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.8rem">⚡ What we check:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem">
+            <span style="font-size:0.8rem;color:var(--text-secondary)">✓ OTP & banking fraud</span>
+            <span style="font-size:0.8rem;color:var(--text-secondary)">✓ Phishing links</span>
+            <span style="font-size:0.8rem;color:var(--text-secondary)">✓ KYC scams</span>
+            <span style="font-size:0.8rem;color:var(--text-secondary)">✓ Lottery fraud</span>
+            <span style="font-size:0.8rem;color:var(--text-secondary)">✓ Loan scams</span>
+            <span style="font-size:0.8rem;color:var(--text-secondary)">✓ Digital arrests</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="glass-card tool-result-panel" id="result-panel">
+        <div class="empty-state">
+          <div class="empty-icon">🛡️</div>
+          <h3>Ready to Analyze</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem">Paste a message on the left and click "Analyze Message" to get AI-powered fraud detection results.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="features-grid mt-3" style="margin-top:2.5rem">
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🔴</div>
+        <strong style="color:var(--danger)">High Risk</strong>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem">Contains OTP requests, bank threats, police warnings, or suspicious links</p>
+      </div>
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🟡</div>
+        <strong style="color:var(--warning)">Medium Risk</strong>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem">Contains urgent language, verification requests, or suspicious urgency</p>
+      </div>
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🟢</div>
+        <strong style="color:var(--success)">Low Risk</strong>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem">Message appears legitimate with no suspicious patterns detected</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:3rem">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 SafeShield AI – EY Hackathon</p>
+      <div class="emergency-badge">🚨 Cyber Crime Helpline: 1930</div>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+<script>
+// Load from session storage if quick-check was used
+document.addEventListener("DOMContentLoaded", () => {
+  const quick = sessionStorage.getItem("quick_msg");
+  if (quick) {
+    document.getElementById("scam-message").value = quick;
+    sessionStorage.removeItem("quick_msg");
+  }
+});
+</script>
+</body>
+</html>

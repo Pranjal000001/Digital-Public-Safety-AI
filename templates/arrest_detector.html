@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Arrest Detector – SafeShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body data-page="arrest">
+
+<nav class="navbar">
+  <div class="nav-brand"><span class="logo-icon">🛡️</span><span>SafeShield AI</span></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/analyzer">Scam Analyzer</a></li>
+    <li><a href="/arrest-detector" class="active">Arrest Detector</a></li>
+    <li><a href="/counterfeit">Counterfeit</a></li>
+    <li><a href="/chatbot">Chatbot</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/report" class="nav-cta">📄 Report</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<main class="page-wrapper tool-page">
+  <div class="container">
+    <div class="tool-header">
+      <span class="section-tag">Fraud Detection</span>
+      <h1>🚔 Digital Arrest <span class="gradient-text">Scam Detector</span></h1>
+      <p>Describe a suspicious call or message from someone claiming to be a police officer, CBI agent, or government official.</p>
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner alert-danger mb-3" style="text-align:center;font-weight:600;font-size:1rem">
+      🚨 IMPORTANT: Real police officers NEVER arrest you on video calls. Digital arrests are 100% fake!
+    </div>
+
+    <div class="tool-grid">
+      <!-- Input Panel -->
+      <div class="glass-card tool-input-panel">
+        <h3 style="margin-bottom:1.4rem;font-size:1.1rem">📞 Describe the Situation</h3>
+        <form id="arrest-form">
+          <div class="form-group">
+            <label class="form-label" for="arrest-description">What happened?</label>
+            <textarea class="form-control" id="arrest-description" rows="8"
+              placeholder="Describe the call or message in detail...
+
+Example: A man called claiming to be from CBI. He said my Aadhaar card was used for illegal activity and I need to pay ₹50,000 fine immediately or I will be arrested. He was in police uniform on video call..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">🔍 Analyze Situation</button>
+        </form>
+
+        <!-- Sample Scenarios -->
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--glass-border)">
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.8rem">📋 Try a scenario:</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <button class="chip" style="text-align:left;white-space:normal;border-radius:8px;padding:0.6rem"
+              onclick="document.getElementById('arrest-description').value=this.dataset.msg"
+              data-msg="A man in police uniform on Skype said my phone was used for drug trafficking. He showed me an FIR and said I need to pay ₹2 lakh to avoid arrest. He told me not to tell anyone.">
+              🎭 Fake CBI Officer Scenario
+            </button>
+            <button class="chip" style="text-align:left;white-space:normal;border-radius:8px;padding:0.6rem"
+              onclick="document.getElementById('arrest-description').value=this.dataset.msg"
+              data-msg="Someone called from an ED (Enforcement Directorate) saying my bank account is linked to money laundering. They put me on video call in a fake courtroom and said I'm under digital arrest.">
+              🏛️ Fake ED Officer Scenario
+            </button>
+            <button class="chip" style="text-align:left;white-space:normal;border-radius:8px;padding:0.6rem"
+              onclick="document.getElementById('arrest-description').value=this.dataset.msg"
+              data-msg="My neighbor called asking if I could help them move some furniture this weekend.">
+              ✅ Normal Call (Not a Scam)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="glass-card tool-result-panel" id="arrest-result">
+        <div class="empty-state">
+          <div class="empty-icon">🚔</div>
+          <h3>Digital Arrest Analyzer</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem">Describe a suspicious situation on the left to detect if it's a digital arrest scam.</p>
+          <div class="alert-banner alert-info mt-3" style="text-align:left">
+            <strong>Key Facts:</strong>
+            <ul style="margin-top:0.5rem;padding-left:1rem;color:var(--text-secondary);font-size:0.85rem">
+              <li>Real officers show up IN PERSON</li>
+              <li>No court sends fines via WhatsApp</li>
+              <li>Never stay on video calls with strangers</li>
+              <li>Call 1930 if you suspect fraud</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to Identify Section -->
+    <div class="section-header mt-3" style="margin-top:3rem">
+      <span class="section-tag">Know the Signs</span>
+      <h2>How to <span class="gradient-text">Identify</span> Digital Arrest Scams</h2>
+    </div>
+    <div class="features-grid">
+      <div class="glass-card reveal" style="padding:1.5rem">
+        <div style="font-size:2rem;margin-bottom:0.8rem">🎭</div>
+        <h3>Fake Identity</h3>
+        <p style="color:var(--text-secondary);font-size:0.88rem">Scammers dress in police uniforms and set up fake "police station" backgrounds to appear authentic.</p>
+      </div>
+      <div class="glass-card reveal" style="padding:1.5rem">
+        <div style="font-size:2rem;margin-bottom:0.8rem">⚡</div>
+        <h3>Urgency & Threats</h3>
+        <p style="color:var(--text-secondary);font-size:0.88rem">They create extreme urgency — "Pay now or be arrested in 2 hours" — to prevent you from thinking clearly.</p>
+      </div>
+      <div class="glass-card reveal" style="padding:1.5rem">
+        <div style="font-size:2rem;margin-bottom:0.8rem">🔇</div>
+        <h3>Isolation Tactic</h3>
+        <p style="color:var(--text-secondary);font-size:0.88rem">"Don't tell your family or you'll be charged with obstruction" — they isolate you to prevent verification.</p>
+      </div>
+      <div class="glass-card reveal" style="padding:1.5rem">
+        <div style="font-size:2rem;margin-bottom:0.8rem">💰</div>
+        <h3>Money Demand</h3>
+        <p style="color:var(--text-secondary);font-size:0.88rem">All digital arrest scams end with a demand to transfer money via UPI, crypto, or gift cards as "bail".</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:3rem">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 SafeShield AI – EY Hackathon</p>
+      <div class="emergency-badge">🚨 Cyber Crime Helpline: 1930</div>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

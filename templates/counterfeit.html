@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counterfeit Product Checker – SafeShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body data-page="counterfeit">
+
+<nav class="navbar">
+  <div class="nav-brand"><span class="logo-icon">🛡️</span><span>SafeShield AI</span></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/analyzer">Scam Analyzer</a></li>
+    <li><a href="/arrest-detector">Arrest Detector</a></li>
+    <li><a href="/counterfeit" class="active">Counterfeit</a></li>
+    <li><a href="/chatbot">Chatbot</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/report" class="nav-cta">📄 Report</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<main class="page-wrapper tool-page">
+  <div class="container">
+    <div class="tool-header">
+      <span class="section-tag">Product Verification</span>
+      <h1>📦 Counterfeit Product <span class="gradient-text">Checker</span></h1>
+      <p>Enter product details to assess authenticity risk and get AI-powered verification guidance.</p>
+    </div>
+
+    <div class="tool-grid">
+      <!-- Input Panel -->
+      <div class="glass-card tool-input-panel">
+        <h3 style="margin-bottom:1.4rem;font-size:1.1rem">🔎 Enter Product Details</h3>
+        <form id="counterfeit-form">
+          <div class="form-group">
+            <label class="form-label" for="product-name">Product Name *</label>
+            <input type="text" class="form-control" id="product-name"
+              placeholder="e.g. iPhone 15 Pro, Nike Air Max, Rolex Watch" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="brand">Brand / Manufacturer *</label>
+            <input type="text" class="form-control" id="brand"
+              placeholder="e.g. Apple, Nike, Samsung" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="price">Listed Price</label>
+            <input type="text" class="form-control" id="price"
+              placeholder="e.g. ₹2,999 or $15" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="seller-info">Seller / Source Information</label>
+            <textarea class="form-control" id="seller-info" rows="3"
+              placeholder="e.g. Random seller on Instagram, roadside shop, unofficial website..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">🔍 Check Authenticity</button>
+        </form>
+
+        <!-- Quick Checks -->
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--glass-border)">
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.6rem">🏷️ Quick examples:</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button class="chip" onclick="fillProduct('iPhone 15','Apple','₹8,999','Random seller on Instagram')">📱 Fake iPhone</button>
+            <button class="chip" onclick="fillProduct('Nike Air Force 1','Nike','₹1,200','Street vendor')">👟 Fake Nike</button>
+            <button class="chip" onclick="fillProduct('MacBook Pro','Apple','₹45,000','Authorised Apple reseller')">💻 Legit Laptop</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="glass-card tool-result-panel" id="counterfeit-result">
+        <div class="empty-state">
+          <div class="empty-icon">📦</div>
+          <h3>Product Authenticity Checker</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem">Fill in the product details and click "Check Authenticity" to get an AI risk assessment.</p>
+          <div class="alert-banner alert-warning mt-3" style="text-align:left;font-size:0.85rem">
+            ⚠️ <strong>Red flags:</strong> Price too good to be true, no warranty, unofficial seller, no original packaging
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div style="margin-top:3rem">
+      <div class="section-header">
+        <span class="section-tag">Safety Guide</span>
+        <h2>How to <span class="gradient-text">Spot Fake Products</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="glass-card reveal" style="padding:1.5rem">
+          <div style="font-size:2rem;margin-bottom:0.8rem">💰</div>
+          <h3>Price Too Low?</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem">If a branded product is priced 60-80% below MRP, it's almost certainly counterfeit. Check the official MRP first.</p>
+        </div>
+        <div class="glass-card reveal" style="padding:1.5rem">
+          <div style="font-size:2rem;margin-bottom:0.8rem">📋</div>
+          <h3>Check Packaging</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem">Genuine products have high-quality packaging, holograms, serial numbers, and proper warranty cards.</p>
+        </div>
+        <div class="glass-card reveal" style="padding:1.5rem">
+          <div style="font-size:2rem;margin-bottom:0.8rem">🏪</div>
+          <h3>Buy from Official Sources</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem">Always buy from brand websites, authorised dealers, or verified platforms like Amazon, Flipkart.</p>
+        </div>
+        <div class="glass-card reveal" style="padding:1.5rem">
+          <div style="font-size:2rem;margin-bottom:0.8rem">🔢</div>
+          <h3>Verify Serial Numbers</h3>
+          <p style="color:var(--text-secondary);font-size:0.88rem">Most brands offer serial number verification on their website. Always check before expensive purchases.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:3rem">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 SafeShield AI – EY Hackathon</p>
+      <div class="emergency-badge">🚨 Cyber Crime Helpline: 1930</div>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+<script>
+function fillProduct(name, brand, price, seller) {
+  document.getElementById("product-name").value = name;
+  document.getElementById("brand").value = brand;
+  document.getElementById("price").value = price;
+  document.getElementById("seller-info").value = seller;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – SafeShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="dashboard">
+
+<nav class="navbar">
+  <div class="nav-brand"><span class="logo-icon">🛡️</span><span>SafeShield AI</span></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/analyzer">Scam Analyzer</a></li>
+    <li><a href="/arrest-detector">Arrest Detector</a></li>
+    <li><a href="/counterfeit">Counterfeit</a></li>
+    <li><a href="/chatbot">Chatbot</a></li>
+    <li><a href="/dashboard" class="active">Dashboard</a></li>
+    <li><a href="/report" class="nav-cta">📄 Report</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<main class="page-wrapper" style="padding:5rem 0 3rem" id="dashboard-container">
+  <div class="container">
+    <div class="d-flex align-center gap-2 mb-3" style="flex-wrap:wrap;justify-content:space-between">
+      <div>
+        <span class="section-tag">Live Analytics</span>
+        <h1 style="font-size:2rem;margin-top:0.3rem">Fraud <span class="gradient-text">Dashboard</span></h1>
+      </div>
+      <div class="d-flex gap-1">
+        <button class="btn btn-outline btn-sm" onclick="initDashboard()">🔄 Refresh</button>
+        <a href="/report" class="btn btn-primary btn-sm">📄 Generate Report</a>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="dashboard-grid">
+      <div class="glass-card stat-card sc-total">
+        <div class="sc-icon">📊</div>
+        <div class="sc-value" id="total-scans">–</div>
+        <div class="sc-label">Total Scans</div>
+        <div class="sc-change change-up">↑ +12 today</div>
+      </div>
+      <div class="glass-card stat-card sc-high">
+        <div class="sc-icon">🔴</div>
+        <div class="sc-value" id="high-alerts">–</div>
+        <div class="sc-label">High Risk Alerts</div>
+        <div class="sc-change change-up">↑ +5 today</div>
+      </div>
+      <div class="glass-card stat-card sc-medium">
+        <div class="sc-icon">🟡</div>
+        <div class="sc-value" id="medium-risk">–</div>
+        <div class="sc-label">Medium Risk</div>
+        <div class="sc-change change-down">↓ -2 today</div>
+      </div>
+      <div class="glass-card stat-card sc-low" style="--primary:var(--success)">
+        <div class="sc-icon">🎯</div>
+        <div class="sc-value" id="accuracy-rate">–</div>
+        <div class="sc-label">AI Accuracy</div>
+        <div class="sc-change change-up">↑ Gemini Powered</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-grid">
+      <div class="glass-card chart-card">
+        <div class="chart-title">📊 Fraud Categories Distribution</div>
+        <div class="chart-wrap">
+          <canvas id="fraud-pie"></canvas>
+        </div>
+      </div>
+      <div class="glass-card chart-card">
+        <div class="chart-title">📈 Cases by Fraud Type</div>
+        <div class="chart-wrap">
+          <canvas id="scan-bar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fraud Category Cards -->
+    <div class="section-header" style="margin:2.5rem 0 1.5rem;text-align:left">
+      <h3 style="font-size:1.1rem;color:var(--text-secondary)">🗂️ Fraud Category Breakdown</h3>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem">
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem">🔐</div>
+        <div style="font-size:1.6rem;font-weight:800;color:#6c63ff;margin:0.3rem 0">42</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">OTP Fraud</div>
+      </div>
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem">💳</div>
+        <div style="font-size:1.6rem;font-weight:800;color:#00d4aa;margin:0.3rem 0">35</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">UPI Scam</div>
+      </div>
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem">🚔</div>
+        <div style="font-size:1.6rem;font-weight:800;color:#ff6584;margin:0.3rem 0">28</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">Fake Police Call</div>
+      </div>
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem">💰</div>
+        <div style="font-size:1.6rem;font-weight:800;color:#ffa502;margin:0.3rem 0">19</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">Loan Scam</div>
+      </div>
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem">🪪</div>
+        <div style="font-size:1.6rem;font-weight:800;color:#ff4757;margin:0.3rem 0">24</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">KYC Scam</div>
+      </div>
+      <div class="glass-card" style="padding:1.2rem;text-align:center">
+        <div style="font-size:2rem">💬</div>
+        <div style="font-size:1.6rem;font-weight:800;color:#a8a8ff;margin:0.3rem 0">16</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">WhatsApp Scam</div>
+      </div>
+    </div>
+
+    <!-- Recent Scans Table -->
+    <div class="glass-card table-card">
+      <div class="chart-title">🕒 Recent Scans</div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Scan Type</th>
+              <th>Risk Level</th>
+              <th>Confidence</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="recent-tbody">
+            <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:2rem">Loading recent scans...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Quick Access -->
+    <div style="margin-top:2rem">
+      <h3 style="font-size:1rem;color:var(--text-secondary);margin-bottom:1rem">⚡ Quick Analysis</h3>
+      <div class="d-flex gap-1 flex-wrap">
+        <a href="/analyzer" class="btn btn-outline">🔍 Analyze Scam</a>
+        <a href="/arrest-detector" class="btn btn-outline">🚔 Check Arrest</a>
+        <a href="/counterfeit" class="btn btn-outline">📦 Verify Product</a>
+        <a href="/chatbot" class="btn btn-outline">🤖 Ask Chatbot</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 SafeShield AI – EY Hackathon</p>
+      <div class="emergency-badge">🚨 Cyber Crime Helpline: 1930</div>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
